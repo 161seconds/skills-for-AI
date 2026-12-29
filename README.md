@@ -60,7 +60,7 @@ Luật luôn bật nằm trong [AGENTS.md](AGENTS.md). Chép nội dung vào `~/
 
 ## Nguồn
 
-Mỗi thư mục skill giữ LICENSE của nguồn.
+Repo dùng [MIT](LICENSE). Skill lấy từ nguồn khác giữ giấy phép riêng trong thư mục của nó.
 
 | Nguồn | Giấy phép | Skill |
 | --- | --- | --- |
