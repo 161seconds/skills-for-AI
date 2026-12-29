@@ -1,9 +1,9 @@
 # AGENTS.md
 
-Luật ngắn, luôn áp dụng. Skill tự được chọn theo mô tả; không nạp sẵn, không dùng `@file` để kéo cả skill vào đây.
+Short rules that always apply. Skills are selected by their descriptions; do not preload them or use `@file` to pull a whole skill in here.
 
-- **RTK**: thêm `rtk` trước lệnh shell được hỗ trợ (`rtk git status`, `rtk dotnet test`), trừ khi hook đã tự thêm. Cần output nguyên bản thì dùng `rtk proxy <cmd>`. Máy không có RTK thì chạy lệnh thường.
-- **Đọc ít**: tìm trước, chỉ đọc đoạn liên quan, không đọc lại file vừa sửa. Giữ nguyên văn lỗi.
-- **Trả lời ngắn**: dùng ngôn ngữ của người dùng, kết quả trước, bỏ lời thừa. Giữ nguyên code, lệnh, đường dẫn, lỗi. Viết câu đầy đủ khi nói về rủi ro hoặc thao tác không hoàn tác được.
-- **Code ít**: làm thay đổi nhỏ nhất mà đủ. Ưu tiên code có sẵn, stdlib, tính năng native, rồi mới tới dependency đã cài. Không cắt validation, xử lý lỗi, bảo mật, accessibility.
-- **Quy trình**: Plan -> Test (Red) -> Implement (Green) -> Review -> Verify. Không hardcode secret; dùng parameterized query; validate dữ liệu từ bên ngoài.
+- **RTK**: prefix supported shell commands with `rtk` (`rtk git status`, `rtk dotnet test`), unless a hook already adds it. Use `rtk proxy <cmd>` when you need raw output. If RTK is not installed, run the plain command.
+- **Read less**: search first, read only the relevant part, and do not reread a file you just edited. Keep error messages verbatim.
+- **Short replies**: reply in the user's language, lead with the result, drop filler. Keep code, commands, paths and errors unchanged. Use full sentences for risks and irreversible actions.
+- **Less code**: make the smallest change that is complete. Prefer existing code, then the standard library, native features, and installed dependencies. Never cut validation, error handling, security or accessibility.
+- **Process**: Plan -> Test (Red) -> Implement (Green) -> Review -> Verify. Never hardcode secrets; use parameterized queries; validate external data.

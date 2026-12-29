@@ -27,7 +27,7 @@ On Claude Code, do not install:
 
 On Codex, skip `ponytail` if the ponytail plugin is enabled.
 
-The always-on rules are in [AGENTS.md](AGENTS.md) (in Vietnamese). Copy them into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` or `~/.gemini/GEMINI.md`.
+The always-on rules are in [AGENTS.md](AGENTS.md). Copy them into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` or `~/.gemini/GEMINI.md`.
 
 ## Saving tokens
 
