@@ -1,71 +1,71 @@
 # skills-for-AI
 
-17 skill cho coding và tiết kiệm token, dùng chung cho Claude Code, Codex và Antigravity. Chọn từ [revision-document](https://github.com/161seconds/revision-document).
+17 skills for coding and saving tokens, shared by Claude Code, Codex and Antigravity. Selected from [revision-document](https://github.com/161seconds/revision-document).
 
-Mỗi phiên chỉ nạp sẵn tên và mô tả skill, khoảng 1.100 token (ước lượng 4 ký tự/token). Nội dung `SKILL.md` chỉ đọc khi cần, nên thêm skill mới là thêm chi phí cho mọi phiên.
+Each session preloads only the skill names and descriptions, about 1,100 tokens (estimated at 4 characters per token). A `SKILL.md` body is read only when needed, so every skill you add costs a little in every session.
 
-## Cài đặt
+## Install
 
-Cần Node.js. Không cần clone repo:
+Requires Node.js. No need to clone the repo:
 
 ```bash
-# Toàn cục, cả ba công cụ
+# Global, all three tools
 npx skills add 161seconds/skills-for-AI -g --skill '*' -a claude-code codex antigravity --copy
 
-# Chỉ vài skill, một công cụ
+# A few skills, one tool
 npx skills add 161seconds/skills-for-AI -g --skill caveman tdd-workflow -a codex --copy
 ```
 
-Bỏ `-g` để cài vào project đang đứng. Repo có bản mới thì chạy lại lệnh, vì `--copy` tạo bản sao.
+Drop `-g` to install into the current project. Run the command again when the repo is updated, because `--copy` installs a copy.
 
-Codex và Antigravity dùng chung `~/.agents/skills`; skill chỉ dành cho Antigravity thì để ở `~/.gemini/config/skills`.
+Codex and Antigravity share `~/.agents/skills`. Put Antigravity-only skills in `~/.gemini/config/skills`.
 
-Trên Claude Code, đừng cài:
+On Claude Code, do not install:
 
-- `code-review`, `security-review`: trùng tên với lệnh có sẵn.
-- `ponytail`, `frontend-design`, `systematic-debugging`, `verification-before-completion`: nếu đã có plugin ponytail, frontend-design, superpowers.
+- `code-review`, `security-review`: they have the same names as built-in commands.
+- `ponytail`, `frontend-design`, `systematic-debugging`, `verification-before-completion`: if you already have the ponytail, frontend-design and superpowers plugins.
 
-Trên Codex, bỏ `ponytail` nếu đã bật plugin ponytail.
+On Codex, skip `ponytail` if the ponytail plugin is enabled.
 
-Luật luôn bật nằm trong [AGENTS.md](AGENTS.md). Chép nội dung vào `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` hoặc `~/.gemini/GEMINI.md`.
+The always-on rules are in [AGENTS.md](AGENTS.md) (in Vietnamese). Copy them into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` or `~/.gemini/GEMINI.md`.
 
-## Tiết kiệm token
+## Saving tokens
 
-| Skill / công cụ | Giảm phần nào |
+| Skill / tool | What it reduces |
 | --- | --- |
-| [caveman](skills/caveman/SKILL.md) | Câu trả lời dài dòng. Gọi `/caveman lite\|full\|ultra`. |
-| [ponytail](skills/ponytail/SKILL.md) | Code thừa, over-engineering. |
-| [handoff](skills/handoff/SKILL.md) | Lịch sử phiên dài: tóm tắt rồi mở phiên mới hoặc chuyển sang công cụ khác. Phải tự gọi. |
-| [RTK](https://github.com/rtk-ai/rtk) (CLI) | Output lệnh shell. `winget install rtk-ai.rtk`, rồi `rtk init -g`, `rtk init -g --codex`, `rtk init --agent antigravity`. Đo bằng `rtk gain`. |
-| [Headroom](https://github.com/headroomlabs-ai/headroom) (CLI) | Context, log, lịch sử. `uv tool install --python 3.13 "headroom-ai[all]"`, rồi `headroom wrap claude` hoặc `headroom wrap codex`. Kiểm tra bằng `headroom doctor`. |
+| [caveman](skills/caveman/SKILL.md) | Wordy replies. Run `/caveman lite\|full\|ultra`. |
+| [ponytail](skills/ponytail/SKILL.md) | Unneeded code and over-engineering. |
+| [handoff](skills/handoff/SKILL.md) | Long session history: summarize it, then continue in a new session or another tool. Must be called by hand. |
+| [RTK](https://github.com/rtk-ai/rtk) (CLI) | Shell command output. `winget install rtk-ai.rtk`, then `rtk init -g`, `rtk init -g --codex`, `rtk init --agent antigravity`. Measure with `rtk gain`. |
+| [Headroom](https://github.com/headroomlabs-ai/headroom) (CLI) | Context, logs, history. `uv tool install --python 3.13 "headroom-ai[all]"`, then `headroom wrap claude` or `headroom wrap codex`. Check with `headroom doctor`. |
 
 ## Coding
 
-| Skill | Khi dùng |
+| Skill | When to use |
 | --- | --- |
-| [project-kickoff](skills/project-kickoff/SKILL.md) | Bắt đầu dự án hoặc làm quen repo lạ |
-| [tdd-workflow](skills/tdd-workflow/SKILL.md) | Viết tính năng, sửa bug, refactor theo test trước |
-| [systematic-debugging](skills/systematic-debugging/SKILL.md) | Tìm nguyên nhân gốc của bug hoặc test lỗi |
-| [code-review](skills/code-review/SKILL.md) | Review diff hoặc PR |
-| [security-review](skills/security-review/SKILL.md) | Đụng tới auth, input, secret, API, thanh toán |
-| [verification-before-completion](skills/verification-before-completion/SKILL.md) | Kiểm chứng trước khi báo xong |
-| [frontend-design](skills/frontend-design/SKILL.md) | Làm giao diện web |
-| [dotnet-backend-patterns](skills/dotnet-backend-patterns/SKILL.md) | Backend C#/.NET, EF Core, Dapper |
-| [openapi-spec-generation](skills/openapi-spec-generation/SKILL.md) | Viết hoặc sinh OpenAPI 3.1 |
-| [api-contract-guard](skills/api-contract-guard/SKILL.md) | Kiểm tra thay đổi API có làm hỏng client |
-| [postgresql-table-design](skills/postgresql-table-design/SKILL.md) | Thiết kế schema PostgreSQL |
-| [sql-optimization-patterns](skills/sql-optimization-patterns/SKILL.md) | Truy vấn chậm, index, EXPLAIN |
-| [migration-safety-review](skills/migration-safety-review/SKILL.md) | Review migration trước khi chạy |
-| [github-actions-templates](skills/github-actions-templates/SKILL.md) | CI/CD bằng GitHub Actions |
+| [project-kickoff](skills/project-kickoff/SKILL.md) | Start a project or get to know an unfamiliar repo |
+| [tdd-workflow](skills/tdd-workflow/SKILL.md) | Write features, fix bugs and refactor test-first |
+| [systematic-debugging](skills/systematic-debugging/SKILL.md) | Find the root cause of a bug or failing test |
+| [code-review](skills/code-review/SKILL.md) | Review a diff or PR |
+| [security-review](skills/security-review/SKILL.md) | Work on auth, input, secrets, APIs or payments |
+| [verification-before-completion](skills/verification-before-completion/SKILL.md) | Verify before reporting work as done |
+| [frontend-design](skills/frontend-design/SKILL.md) | Build web interfaces |
+| [dotnet-backend-patterns](skills/dotnet-backend-patterns/SKILL.md) | C#/.NET backends, EF Core, Dapper |
+| [openapi-spec-generation](skills/openapi-spec-generation/SKILL.md) | Write or generate OpenAPI 3.1 specs |
+| [api-contract-guard](skills/api-contract-guard/SKILL.md) | Check whether an API change breaks clients |
+| [postgresql-table-design](skills/postgresql-table-design/SKILL.md) | Design PostgreSQL schemas |
+| [sql-optimization-patterns](skills/sql-optimization-patterns/SKILL.md) | Slow queries, indexes, EXPLAIN |
+| [migration-safety-review](skills/migration-safety-review/SKILL.md) | Review a migration before running it |
+| [github-actions-templates](skills/github-actions-templates/SKILL.md) | CI/CD with GitHub Actions |
 
-## Nguồn
+## Sources
 
-Repo dùng [MIT](LICENSE). Skill lấy từ nguồn khác giữ giấy phép riêng trong thư mục của nó.
+This repo is licensed under [MIT](LICENSE). Skills from other sources keep their own license in their folder.
 
-| Nguồn | Giấy phép | Skill |
+| Source | License | Skills |
 | --- | --- | --- |
 | [161seconds/api-contract-guard](https://github.com/161seconds/api-contract-guard), revision-document | MIT | `api-contract-guard`, `migration-safety-review`, `project-kickoff` |
-| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | MIT (phần skill) | `caveman` |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | MIT (skill files) | `caveman` |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) 5.4.0 | MIT | `ponytail` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | `handoff` |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | MIT | `tdd-workflow`, `code-review`, `security-review` |
