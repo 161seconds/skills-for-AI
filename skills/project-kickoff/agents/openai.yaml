@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Kickoff"
-  short_description: "Đọc kiến trúc, cấu trúc Pegaxus và quy ước dự án"
-  default_prompt: "Dùng $project-kickoff khảo sát dự án này, áp dụng cấu trúc Pegaxus khi tạo mới, xác định system design, quy ước code/Git, lệnh kiểm tra và phần triển khai đầu tiên."
+  short_description: "Inspect architecture, Pegaxus layout and project conventions"
+  default_prompt: "Use $project-kickoff to inspect this project, apply the Pegaxus layout when creating a new one, and identify the system design, code/Git conventions, verification commands and first implementation slice."
